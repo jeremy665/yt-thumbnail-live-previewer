@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Thumbnail Live Feed Previewer",
+  "version": "1.0.0",
+  "description": "Preview a local candidate thumbnail and title live inside real YouTube Home, Search, and Watch Sidebar feeds. 100% local in your browser.",
+  "homepage_url": "https://youtubethumbnailtester.com/",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Toggle YouTube Thumbnail Previewer (Alt+T)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-thumbnail-live-previewer@youtubethumbnailtester.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}
